@@ -1,0 +1,90 @@
+import { PageFacebookManager } from './models/page/PageFacebookManager';
+import { FacebookUserManager } from './models/user/FacebookUserManager';
+
+function main() {
+  console.log('🌟 INICIANDO PRUEBAS DE PÁGINAS DE FACEBOOK\n');
+  
+  const userManager = new FacebookUserManager();
+  const pageManager = new PageFacebookManager();
+  
+  // 1. Crear un usuario fake
+  const user = userManager.createFakeUser();
+  console.log('👤 USUARIO CREADO:', user.name, '\n');
+
+  // 2. Obtener las páginas del usuario (crea páginas automáticamente)
+  console.log('📄 OBTENIENDO PÁGINAS DEL USUARIO:');
+  const pagesResponse = pageManager.getUserPages(user.id, 3);
+  console.log(`✅ El usuario tiene ${pagesResponse.data.length} páginas:`);
+  
+  pagesResponse.data.forEach((page, index) => {
+    console.log(`   ${index + 1}. ${page.name} - ${page.category}`);
+    console.log(`      Seguidores: ${page.fan_count} | Tareas: ${page.tasks.join(', ')}`);
+  });
+  console.log('');
+
+  // 3. Buscar una página específica por su ID
+  console.log('🔍 BUSCANDO PÁGINA POR ID:');
+  const primeraPagina = pagesResponse.data[0]!;
+  const paginaEncontrada = pageManager.getPageById(primeraPagina.id);
+  
+  if (paginaEncontrada) {
+    console.log(`✅ Página encontrada: ${paginaEncontrada.name}`);
+    console.log(`   Token: ${paginaEncontrada.access_token.substring(0, 20)}...`);
+  }
+  console.log('');
+
+  // 4. Validar si un token de página es correcto
+  console.log('🔐 VALIDANDO TOKEN DE PÁGINA:');
+  const tokenValido = pageManager.validatePageToken(primeraPagina.access_token);
+  const tokenInvalido = pageManager.validatePageToken('token_falso_123');
+  
+  console.log(`✅ Token real: ${tokenValido ? 'VÁLIDO' : 'INVÁLIDO'}`);
+  console.log(`❌ Token falso: ${tokenInvalido ? 'VÁLIDO' : 'INVÁLIDO'}`);
+  console.log('');
+
+  // 5. Buscar páginas por nombre
+  console.log('🔎 BUSCANDO PÁGINAS POR NOMBRE:');
+  const paginasTech = pageManager.searchPages('Tech', user.id);
+  console.log(`✅ Encontradas ${paginasTech.length} páginas con "Tech":`);
+  
+  paginasTech.forEach(pagina => {
+    console.log(`   - ${pagina.name} (${pagina.category})`);
+  });
+  console.log('');
+
+  // 6. Crear una nueva página para el usuario
+  console.log('🚀 CREANDO NUEVA PÁGINA:');
+  const nuevaPagina = pageManager.createPage(user.id, {
+    name: 'Mi Página Personalizada',
+    category: 'Personal Blog'
+  });
+  
+  console.log(`✅ Nueva página creada: ${nuevaPagina.name}`);
+  console.log(`   Categoría: ${nuevaPagina.category}`);
+  console.log(`   Token: ${nuevaPagina.access_token.substring(0, 20)}...`);
+  console.log('');
+
+  // 7. Ver todas las páginas actualizadas
+  console.log('📊 PÁGINAS ACTUALIZADAS DEL USUARIO:');
+  const paginasActualizadas = pageManager.getUserPages(user.id);
+  console.log(`✅ Ahora el usuario tiene ${paginasActualizadas.data.length} páginas en total\n`);
+
+  // 8. Probar a encontrar página por token
+  console.log('🔑 BUSCANDO PÁGINA POR TOKEN:');
+  const paginaPorToken = pageManager.getPageByToken(nuevaPagina.access_token);
+  
+  if (paginaPorToken) {
+    console.log(`✅ Página encontrada por token: ${paginaPorToken.name}`);
+  }
+  console.log('');
+
+  console.log('🎉 ¡TODAS LAS PRUEBAS COMPLETADAS EXITOSAMENTE!');
+  console.log('\n💡 RESUMEN: Con estos métodos puedes:');
+  console.log('   • Crear páginas automáticamente para usuarios');
+  console.log('   • Buscar páginas por ID, nombre o token');
+  console.log('   • Validar tokens de acceso');
+  console.log('   • Gestionar páginas de forma realista');
+}
+
+// Ejecutar la demostración
+main();

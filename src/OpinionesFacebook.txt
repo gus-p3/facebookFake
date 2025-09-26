@@ -1,0 +1,24 @@
+import { PageRatingsManager } from './models/opinions/PageRatingsManager';
+
+function main() {
+  // Ejemplo de uso
+  const ratingsManager = new PageRatingsManager();
+
+  // Obtener opiniones de una página
+  const ratings = ratingsManager.getPageRatings('page_123');
+  console.log(ratings.data); // Array de opiniones
+
+  // Ver estadísticas
+  const stats = ratingsManager.getRatingStats('page_123');
+  console.log(`👍 Positivas: ${stats.positive}, 👎 Negativas: ${stats.negative}`);
+
+  // Agregar nueva opinión
+  ratingsManager.addRating('page_123', {
+    recommendation_type: 'positive',
+    review_text: '¡Me encanta esta página!',
+    reviewer: { id: 'user_123', name: 'Juan Pérez' }
+  });
+}
+
+// Ejecutar la demostración
+main();

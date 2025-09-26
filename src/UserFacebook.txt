@@ -1,0 +1,43 @@
+import { PageFacebookManager } from './models/page/PageFacebookManager';
+import { FacebookUserManager } from './models/user/FacebookUserManager';
+
+function main() {
+  const manager = new FacebookUserManager();
+  const managerPage = new PageFacebookManager();
+
+
+
+  
+  
+  // Crear un usuario falso
+  const user = manager.createFakeUser();
+  console.log("👤 Usuario creado:", user);
+
+  // Crear varios usuarios falsos
+  const users = manager.createFakeUsers(3);
+  console.log("👥 Usuarios creados:", users);
+
+  // Buscar por ID
+  const foundById = manager.getUserById(user.id);
+  console.log("🔍 Buscar por ID:", foundById);
+
+  // Buscar por token
+  const foundByToken = manager.getUserByToken(user.accessToken);
+  console.log("🔑 Buscar por Token:", foundByToken);
+
+  // Validar token
+  console.log("✅ Token válido:", manager.validateToken(user.accessToken));
+
+  // Buscar usuarios por nombre
+  const searchResults = manager.searchUsersByName("Carlos");
+  console.log("🔎 Buscar por nombre 'Carlos':", searchResults);
+
+  // Total de usuarios
+  console.log("📊 Total usuarios:", manager.getTotalUsers());
+
+  // Eliminar usuario
+  manager.deleteUser(user.id);
+  console.log("❌ Usuario eliminado. Total:", manager.getTotalUsers());
+}
+
+main();
