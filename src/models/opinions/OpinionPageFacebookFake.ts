@@ -1,4 +1,4 @@
-import { Random } from '../../lib/utils/Ramdom';
+import { Random } from '../../lib/utils/Random';
 import { PageRatings, RecommendationTypes, Reviewer } from './types';
 
 export class PageRatingsFaker {

@@ -1,24 +1,24 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PageRatingsFaker = void 0;
-const Ramdom_1 = require("../../lib/utils/Ramdom");
+const Random_1 = require("../../lib/utils/Random");
 class PageRatingsFaker {
     /**
      * Genera una opinión fake similar a la respuesta real de Facebook
      */
     static generateFakeRating(pageId) {
-        const firstName = Ramdom_1.Random.arrayElement(this.names);
-        const lastName = Ramdom_1.Random.arrayElement(this.lastNames);
-        const recommendation_type = Ramdom_1.Random.arrayElement(['positive', 'negative', 'neutral']);
+        const firstName = Random_1.Random.arrayElement(this.names);
+        const lastName = Random_1.Random.arrayElement(this.lastNames);
+        const recommendation_type = Random_1.Random.arrayElement(['positive', 'negative', 'neutral']);
         return {
-            created_time: Ramdom_1.Random.date(new Date(2020, 0, 1), new Date()).toISOString(),
+            created_time: Random_1.Random.date(new Date(2020, 0, 1), new Date()).toISOString(),
             recommendation_type: recommendation_type,
-            review_text: Ramdom_1.Random.arrayElement(this.reviewTexts),
+            review_text: Random_1.Random.arrayElement(this.reviewTexts),
             reviewer: {
-                id: `psid_${Ramdom_1.Random.uuid().substring(0, 8)}`,
+                id: `psid_${Random_1.Random.uuid().substring(0, 8)}`,
                 name: `${firstName} ${lastName}`
             },
-            id: `rating_${Ramdom_1.Random.uuid()}`
+            id: `rating_${Random_1.Random.uuid()}`
         };
     }
     /**
@@ -36,10 +36,10 @@ class PageRatingsFaker {
             data: ratings,
             paging: {
                 cursors: {
-                    before: `cursor_before_${Ramdom_1.Random.uuid()}`,
-                    after: `cursor_after_${Ramdom_1.Random.uuid()}`
+                    before: `cursor_before_${Random_1.Random.uuid()}`,
+                    after: `cursor_after_${Random_1.Random.uuid()}`
                 },
-                next: count > 5 ? `https://graph.facebook.com/v15.0/page_id/ratings?after=${Ramdom_1.Random.uuid()}` : undefined
+                next: count > 5 ? `https://graph.facebook.com/v15.0/page_id/ratings?after=${Random_1.Random.uuid()}` : undefined
             }
         };
     }
@@ -49,8 +49,8 @@ class PageRatingsFaker {
     static generateRealisticRatings(count, pageId) {
         const ratings = [];
         for (let i = 0; i < count; i++) {
-            const firstName = Ramdom_1.Random.arrayElement(this.names);
-            const lastName = Ramdom_1.Random.arrayElement(this.lastNames);
+            const firstName = Random_1.Random.arrayElement(this.names);
+            const lastName = Random_1.Random.arrayElement(this.lastNames);
             // Distribución realista: 70% positivas, 20% neutrales, 10% negativas
             const random = Math.random();
             let recommendation_type;
@@ -88,24 +88,24 @@ class PageRatingsFaker {
             let review_text;
             switch (recommendation_type) {
                 case 'positive':
-                    review_text = Ramdom_1.Random.arrayElement(positiveTexts);
+                    review_text = Random_1.Random.arrayElement(positiveTexts);
                     break;
                 case 'neutral':
-                    review_text = Ramdom_1.Random.arrayElement(neutralTexts);
+                    review_text = Random_1.Random.arrayElement(neutralTexts);
                     break;
                 case 'negative':
-                    review_text = Ramdom_1.Random.arrayElement(negativeTexts);
+                    review_text = Random_1.Random.arrayElement(negativeTexts);
                     break;
             }
             ratings.push({
-                created_time: Ramdom_1.Random.date(new Date(2020, 0, 1), new Date()).toISOString(),
+                created_time: Random_1.Random.date(new Date(2020, 0, 1), new Date()).toISOString(),
                 recommendation_type,
                 review_text: review_text,
                 reviewer: {
-                    id: `psid_${Ramdom_1.Random.uuid().substring(0, 8)}`,
+                    id: `psid_${Random_1.Random.uuid().substring(0, 8)}`,
                     name: `${firstName} ${lastName}`
                 },
-                id: `rating_${Ramdom_1.Random.uuid()}`
+                id: `rating_${Random_1.Random.uuid()}`
             });
         }
         return ratings;

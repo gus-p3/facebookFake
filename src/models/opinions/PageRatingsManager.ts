@@ -1,6 +1,6 @@
 import { PageRatings, RatingsResponse } from './types';
 import { PageRatingsFaker } from './OpinionPageFacebookFake';
-import { Random } from '../../lib/utils/Ramdom';
+import { Random } from '../../lib/utils/Random';
 
 export class PageRatingsManager {
   private pageRatings: Map<string, PageRatings[]> = new Map(); // pageId -> ratings[]

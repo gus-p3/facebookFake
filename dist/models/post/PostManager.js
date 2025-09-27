@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PostManager = void 0;
 const PostFaker_1 = require("./PostFaker");
-const Ramdom_1 = require("../../lib/utils/Ramdom");
+const Random_1 = require("../../lib/utils/Random");
 class PostManager {
     constructor() {
         this.pagePosts = new Map(); // pageId -> posts[]
@@ -13,7 +13,7 @@ class PostManager {
     getPageFeed(pageId, limit = 10) {
         if (!this.pagePosts.has(pageId)) {
             // Crear publicaciones fake para la página si no existen
-            const postCount = Ramdom_1.Random.number(3, 8);
+            const postCount = Random_1.Random.number(3, 8);
             this.pagePosts.set(pageId, PostFaker_1.PostFaker.generateFakePosts(pageId, postCount));
         }
         const posts = this.pagePosts.get(pageId) || [];
@@ -30,14 +30,14 @@ class PostManager {
             this.pagePosts.set(pageId, []);
         }
         const newPost = {
-            id: `post_${Ramdom_1.Random.uuid()}`,
+            id: `post_${Random_1.Random.uuid()}`,
             message: postData.message,
             link: postData.link,
             created_time: new Date().toISOString(),
             is_published: postData.published !== false,
             scheduled_publish_time: postData.scheduled_publish_time,
             type: postData.link ? 'link' : 'status',
-            permalink_url: `https://www.facebook.com/post_${Ramdom_1.Random.uuid()}`,
+            permalink_url: `https://www.facebook.com/post_${Random_1.Random.uuid()}`,
             targeting: postData.targeting
         };
         this.pagePosts.get(pageId).unshift(newPost);

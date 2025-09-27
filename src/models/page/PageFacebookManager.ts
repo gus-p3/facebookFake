@@ -1,7 +1,7 @@
 // src/models/Page/PageManager.ts
 import { FacebookPage, PagesResponse } from './types';
 import { PageFacebookFaker } from './PageFacebookFaker';
-import { Random } from '../../lib/utils/Ramdom';
+import { Random } from '../../lib/utils/Random';
 
 export class PageFacebookManager {
   private userPages: Map<string, FacebookPage[]> = new Map(); // userId -> pages[]

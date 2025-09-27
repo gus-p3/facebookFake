@@ -1,5 +1,5 @@
 // src/models/User/FacebookUser.ts
-import { Random } from '../../lib/utils/Ramdom';
+import { Random } from '../../lib/utils/Random';
 import { ImageGenerator } from '../../lib/generators/ImageGenerator';
 import { FacebookPicture, CreateUserData } from './types';
 

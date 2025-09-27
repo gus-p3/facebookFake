@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PageFacebookManager = void 0;
 const PageFacebookFaker_1 = require("./PageFacebookFaker");
-const Ramdom_1 = require("../../lib/utils/Ramdom");
+const Random_1 = require("../../lib/utils/Random");
 class PageFacebookManager {
     constructor() {
         this.userPages = new Map(); // userId -> pages[]
@@ -13,7 +13,7 @@ class PageFacebookManager {
     getUserPages(userId, limit = 10) {
         if (!this.userPages.has(userId)) {
             // Crear páginas fake para el usuario si no existen
-            const pageCount = Ramdom_1.Random.number(1, limit);
+            const pageCount = Random_1.Random.number(1, limit);
             this.userPages.set(userId, PageFacebookFaker_1.PageFacebookFaker.generateFakePages(pageCount, userId));
         }
         const pages = this.userPages.get(userId) || [];
@@ -105,18 +105,18 @@ class PageFacebookManager {
         if (total <= limit) {
             return {
                 cursors: {
-                    before: `cursor_before_${Ramdom_1.Random.uuid()}`,
-                    after: `cursor_after_${Ramdom_1.Random.uuid()}`
+                    before: `cursor_before_${Random_1.Random.uuid()}`,
+                    after: `cursor_after_${Random_1.Random.uuid()}`
                 }
             };
         }
         return {
             cursors: {
-                before: `cursor_before_${Ramdom_1.Random.uuid()}`,
-                after: `cursor_after_${Ramdom_1.Random.uuid()}`
+                before: `cursor_before_${Random_1.Random.uuid()}`,
+                after: `cursor_after_${Random_1.Random.uuid()}`
             },
-            next: `https://graph.facebook.com/v15.0/me/accounts?after=${Ramdom_1.Random.uuid()}`,
-            previous: `https://graph.facebook.com/v15.0/me/accounts?before=${Ramdom_1.Random.uuid()}`
+            next: `https://graph.facebook.com/v15.0/me/accounts?after=${Random_1.Random.uuid()}`,
+            previous: `https://graph.facebook.com/v15.0/me/accounts?before=${Random_1.Random.uuid()}`
         };
     }
 }

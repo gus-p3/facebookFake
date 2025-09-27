@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FacebookUser = void 0;
 // src/models/User/FacebookUser.ts
-const Ramdom_1 = require("../../lib/utils/Ramdom");
+const Random_1 = require("../../lib/utils/Random");
 const ImageGenerator_1 = require("../../lib/generators/ImageGenerator");
 /**
  * Representa un usuario autenticado con Facebook Login.
@@ -10,7 +10,7 @@ const ImageGenerator_1 = require("../../lib/generators/ImageGenerator");
 class FacebookUser {
     constructor(data) {
         this.provider = 'facebook';
-        this.id = data.id || Ramdom_1.Random.uuid();
+        this.id = data.id || Random_1.Random.uuid();
         this.name = data.name || '';
         this.first_name = data.first_name || '';
         this.last_name = data.last_name || '';
@@ -23,7 +23,7 @@ class FacebookUser {
         this.accessToken = data.accessToken;
     }
     generatePicture() {
-        const isSilhouette = Ramdom_1.Random.boolean();
+        const isSilhouette = Random_1.Random.boolean();
         return {
             data: {
                 height: 200,
@@ -40,11 +40,11 @@ class FacebookUser {
         const names = ['Carlos', 'Ana', 'Luis', 'Marta', 'Diego', 'Sofía'];
         const lastNames = ['Gómez', 'López', 'Martínez', 'Rodríguez', 'Pérez'];
         const genders = ['male', 'female'];
-        const firstName = Ramdom_1.Random.arrayElement(names);
-        const lastName = Ramdom_1.Random.arrayElement(lastNames);
-        const gender = Ramdom_1.Random.arrayElement(genders);
+        const firstName = Random_1.Random.arrayElement(names);
+        const lastName = Random_1.Random.arrayElement(lastNames);
+        const gender = Random_1.Random.arrayElement(genders);
         return new FacebookUser({
-            id: Ramdom_1.Random.uuid(),
+            id: Random_1.Random.uuid(),
             name: `${firstName} ${lastName}`,
             first_name: firstName,
             last_name: lastName,
@@ -69,7 +69,7 @@ class FacebookUser {
         };
     }
     isTokenExpiringSoon(thresholdMinutes = 30) {
-        return Ramdom_1.Random.boolean();
+        return Random_1.Random.boolean();
     }
 }
 exports.FacebookUser = FacebookUser;

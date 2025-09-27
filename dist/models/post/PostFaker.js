@@ -1,25 +1,25 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PostFaker = void 0;
-const Ramdom_1 = require("../../lib/utils/Ramdom");
+const Random_1 = require("../../lib/utils/Random");
 class PostFaker {
     /**
      * Genera una publicación comercial fake
      */
     static generateFakePost(pageId, type = 'status') {
-        const postId = `post_${Ramdom_1.Random.uuid()}`;
-        const isPublished = Ramdom_1.Random.boolean();
-        let message = Ramdom_1.Random.arrayElement(this.commercialMessages);
+        const postId = `post_${Random_1.Random.uuid()}`;
+        const isPublished = Random_1.Random.boolean();
+        let message = Random_1.Random.arrayElement(this.commercialMessages);
         let link;
         let picture;
         // Determinar tipo de publicación
         switch (type) {
             case 'link':
-                link = Ramdom_1.Random.arrayElement(this.productLinks);
+                link = Random_1.Random.arrayElement(this.productLinks);
                 message += `\n\n👉 ${link}`;
                 break;
             case 'photo':
-                picture = Ramdom_1.Random.arrayElement(this.productImages);
+                picture = Random_1.Random.arrayElement(this.productImages);
                 message += '\n\n📸 ¡Mira nuestras fotos!';
                 break;
             case 'video':
@@ -28,13 +28,13 @@ class PostFaker {
         }
         // Agregar hashtags comerciales
         const hashtags = ['#Ofertas', '#Descuentos', '#NuevoStock', '#TiendaOnline', '#Compras'];
-        const selectedHashtags = hashtags.sort(() => 0.5 - Math.random()).slice(0, Ramdom_1.Random.number(2, 4));
+        const selectedHashtags = hashtags.sort(() => 0.5 - Math.random()).slice(0, Random_1.Random.number(2, 4));
         message += `\n\n${selectedHashtags.join(' ')}`;
         return {
             id: postId,
             message: message,
             link: link,
-            created_time: Ramdom_1.Random.date(new Date(2024, 0, 1), new Date()).toISOString(),
+            created_time: Random_1.Random.date(new Date(2024, 0, 1), new Date()).toISOString(),
             is_published: isPublished,
             type: type,
             permalink_url: `https://www.facebook.com/${postId}`,
@@ -48,7 +48,7 @@ class PostFaker {
     static generateFakePosts(pageId, count) {
         const postTypes = ['status', 'link', 'photo', 'video'];
         return Array.from({ length: count }, () => {
-            const type = Ramdom_1.Random.arrayElement(postTypes);
+            const type = Random_1.Random.arrayElement(postTypes);
             return this.generateFakePost(pageId, type);
         });
     }
@@ -57,7 +57,7 @@ class PostFaker {
      */
     static generateCreatePostResponse() {
         return {
-            id: `post_${Ramdom_1.Random.uuid()}`
+            id: `post_${Random_1.Random.uuid()}`
         };
     }
 }

@@ -1,38 +1,78 @@
-import { PostManager } from './models/post/PostManager';
-import { PageFacebookManager } from './models/page/PageFacebookManager';
+// Exportación principal de la librería
+
+// User exports
+export { FacebookUserManager } from './models/user/FacebookUserManager';
+export { TokenService } from './models/user/TokenService';
+export { FacebookUser } from './models/user/FacebookUser';
+
+// Page exports
+export { PageFacebookManager } from './models/page/PageFacebookManager';
+export { PageFacebookFaker } from './models/page/PageFacebookFaker';
+
+// Post exports
+export { PostManager } from './models/post/PostManager';
+export { PostFaker } from './models/post/PostFaker';
+
+// Comment exports
+export { CommentManager } from './models/comment/CommentManager';
+export { CommentFaker } from './models/comment/CommentFaker';
+
+// Reaction exports
+export { ReactionManager } from './models/reaction/ReactionManager';
+export { ReactionFaker } from './models/reaction/ReactionFaker';
+
+// Exportar tipos principales
+export type { 
+  CreateUserData as ICreateUserData 
+} from './models/user/types';
+
+export type { 
+  FacebookPage as IFacebookPage,
+  PagesResponse as IPagesResponse 
+} from './models/page/types';
+
+export type { 
+  FacebookPost as IFacebookPost,
+  CreatePostData as ICreatePostData,
+  PostsResponse as IPostsResponse 
+} from './models/post/types';
+
+export type { 
+  Comment as IComment,
+  CreateCommentData as ICreateCommentData,
+  CommentsResponse as ICommentsResponse 
+} from './models/comment/types';
+
+export type { 
+  Reaction as IReaction,
+  ReactionType as IReactionType,
+  ReactionsResponse as IReactionsResponse 
+} from './models/reaction/types';
+
+// Instancia preconfigurada para uso rápido
 import { FacebookUserManager } from './models/user/FacebookUserManager';
+import { PageFacebookManager } from './models/page/PageFacebookManager';
+import { PostManager } from './models/post/PostManager';
+import { CommentManager } from './models/comment/CommentManager';
+import { ReactionManager } from './models/reaction/ReactionManager';
 
-function main() {
-  const userManager = new FacebookUserManager();
-  const pageManager = new PageFacebookManager();
-  const postManager = new PostManager();
-  
-  // Crear usuario
-  const user = userManager.createFakeUser();
-  console.log("Usuario creado:", user);
+/**
+ * Clase principal que proporciona acceso a todas las funcionalidades
+ */
+export class FacebookFakeAPI {
+  public readonly users: FacebookUserManager;
+  public readonly pages: PageFacebookManager;
+  public readonly posts: PostManager;
+  public readonly comments: CommentManager;
+  public readonly reactions: ReactionManager;
 
-  // Obtener páginas del usuario
-  const pages = pageManager.getUserPages(user.id, 1);
-  console.log("Páginas del usuario:", pages);
-
-  // Obtener publicaciones de la página
-  const posts = postManager.getPageFeed(pages.data[0]!.id);
-  console.log("Post de la página", posts);
-
-  // Crear nueva publicación
-  const newPost = postManager.createPost(pages.data[0]!.id, {
-    message: '🔥 Nueva oferta especial esta semana!',
-    published: true
-  });
-  console.log("Nueva publicación creada:", newPost);
-
-  // Buscar publicaciones
-  const searchResults = postManager.searchPosts(pages.data[0]!.id, "oferta");
-  console.log("Publicaciones encontradas:", searchResults);
-
-  // Obtener publicación por ID
-  const specificPost = postManager.getPostById(posts.data[0]!.id);
-  console.log("Publicación específica:", specificPost);
+  constructor() {
+    this.users = new FacebookUserManager();
+    this.pages = new PageFacebookManager();
+    this.posts = new PostManager();
+    this.comments = new CommentManager();
+    this.reactions = new ReactionManager();
+  }
 }
 
-main();
+export default FacebookFakeAPI;

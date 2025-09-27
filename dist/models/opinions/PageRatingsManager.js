@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PageRatingsManager = void 0;
 const OpinionPageFacebookFake_1 = require("./OpinionPageFacebookFake");
-const Ramdom_1 = require("../../lib/utils/Ramdom");
+const Random_1 = require("../../lib/utils/Random");
 class PageRatingsManager {
     constructor() {
         this.pageRatings = new Map(); // pageId -> ratings[]
@@ -13,7 +13,7 @@ class PageRatingsManager {
     getPageRatings(pageId, limit = 10) {
         if (!this.pageRatings.has(pageId)) {
             // Crear opiniones fake para la página si no existen
-            const ratingCount = Ramdom_1.Random.number(5, 20);
+            const ratingCount = Random_1.Random.number(5, 20);
             this.pageRatings.set(pageId, OpinionPageFacebookFake_1.PageRatingsFaker.generateRealisticRatings(ratingCount, pageId));
         }
         const ratings = this.pageRatings.get(pageId) || [];
@@ -29,7 +29,7 @@ class PageRatingsManager {
         if (!this.pageRatings.has(pageId)) {
             this.pageRatings.set(pageId, []);
         }
-        const newRating = Object.assign({ id: `rating_${Ramdom_1.Random.uuid()}`, created_time: new Date().toISOString(), recommendation_type: 'positive', review_text: '', reviewer: { id: '', name: '' } }, ratingData);
+        const newRating = Object.assign({ id: `rating_${Random_1.Random.uuid()}`, created_time: new Date().toISOString(), recommendation_type: 'positive', review_text: '', reviewer: { id: '', name: '' } }, ratingData);
         this.pageRatings.get(pageId).unshift(newRating); // Agregar al inicio
         return newRating;
     }
@@ -58,17 +58,17 @@ class PageRatingsManager {
         if (total <= limit) {
             return {
                 cursors: {
-                    before: `cursor_before_${Ramdom_1.Random.uuid()}`,
-                    after: `cursor_after_${Ramdom_1.Random.uuid()}`
+                    before: `cursor_before_${Random_1.Random.uuid()}`,
+                    after: `cursor_after_${Random_1.Random.uuid()}`
                 }
             };
         }
         return {
             cursors: {
-                before: `cursor_before_${Ramdom_1.Random.uuid()}`,
-                after: `cursor_after_${Ramdom_1.Random.uuid()}`
+                before: `cursor_before_${Random_1.Random.uuid()}`,
+                after: `cursor_after_${Random_1.Random.uuid()}`
             },
-            next: `https://graph.facebook.com/v15.0/${pageId}/ratings?after=${Ramdom_1.Random.uuid()}`
+            next: `https://graph.facebook.com/v15.0/${pageId}/ratings?after=${Random_1.Random.uuid()}`
         };
     }
 }

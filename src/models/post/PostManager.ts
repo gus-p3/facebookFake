@@ -1,6 +1,6 @@
 import { FacebookPost, CreatePostData, PostsResponse, PostResponse } from './types';
 import { PostFaker } from './PostFaker';
-import { Random } from '../../lib/utils/Ramdom';
+import { Random } from '../../lib/utils/Random';
 
 export class PostManager {
   private pagePosts: Map<string, FacebookPost[]> = new Map(); // pageId -> posts[]

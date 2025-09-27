@@ -1,0 +1,49 @@
+import { PostManager } from './models/post/PostManager';
+import { ReactionManager } from './models/reaction/ReactionManager';
+import { PageFacebookManager } from './models/page/PageFacebookManager';
+import { FacebookUserManager } from './models/user/FacebookUserManager';
+
+function main() {
+    const userManager = new FacebookUserManager();
+    const pageManager = new PageFacebookManager();
+    const postManager = new PostManager();
+    const reactionManager = new ReactionManager();
+
+    // Crear usuario y página
+    const user = userManager.createFakeUser();
+    const pages = pageManager.getUserPages(user.id, 1);
+    const page = pages.data[0];
+
+    console.log("Página:", page);
+
+    // Obtener publicaciones de la página
+    const posts = postManager.getPageFeed(page!.id, 1);
+    console.log("Publicaciones:", posts);
+    
+    if (posts.data.length > 0) {
+        const firstPost = posts.data[0];
+        console.log("Primera publicación:", firstPost);
+
+        // Obtener reacciones de la publicación
+        const reactions = reactionManager.getPostReactions(firstPost!.id);
+        console.log("Reacciones:", reactions);
+
+        // Agregar nueva reacción
+        const newReaction = reactionManager.addReaction(firstPost!.id, { type: 'LOVE' });
+        console.log("Nueva reacción agregada:", newReaction);
+
+        // Ver reacciones actualizadas
+        const updatedReactions = reactionManager.getPostReactions(firstPost!.id);
+        console.log("Reacciones actualizadas:", updatedReactions);
+
+        // Obtener reacciones por tipo
+        const loveReactions = reactionManager.getReactionsByType(firstPost!.id, 'LOVE');
+        console.log("Reacciones LOVE:", loveReactions);
+
+        // Obtener estadísticas
+        const stats = reactionManager.getReactionStats(firstPost!.id);
+        console.log("Estadísticas de reacciones:", stats);
+    }
+}
+
+main();

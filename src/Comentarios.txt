@@ -1,0 +1,39 @@
+import { PostManager } from './models/post/PostManager';
+import { CommentManager } from './models/comment/CommentManager';
+import { PageFacebookManager } from './models/page/PageFacebookManager';
+import { FacebookUserManager } from './models/user/FacebookUserManager';
+
+function main() {
+  const userManager = new FacebookUserManager();
+  const pageManager = new PageFacebookManager();
+  const postManager = new PostManager();
+  const commentManager = new CommentManager();
+
+  // Crear usuario y página
+  const user = userManager.createFakeUser();
+  const pages = pageManager.getUserPages(user.id, 1);
+  const page = pages.data[0];
+
+  // Obtener publicaciones de la página
+  const posts = postManager.getPageFeed(page!.id, 2);
+  console.log("Publicaciones de la página:", posts);
+
+  // Obtener comentarios de la primera publicación
+  if (posts.data.length > 0) {
+    const firstPost = posts.data[0];
+    const comments = commentManager.getPostComments(firstPost!.id);
+    console.log("Comentarios de la publicación:", comments);
+
+    // Crear nuevo comentario
+    const newComment = commentManager.createComment(firstPost!.id, {
+      message: '¡Me encanta esta oferta! ¿Tienen en stock?'
+    });
+    console.log("Nuevo comentario creado:", newComment);
+
+    // Ver comentarios actualizados
+    const updatedComments = commentManager.getPostComments(firstPost!.id);
+    console.log("Comentarios actualizados:", updatedComments);
+  }
+}
+
+main();

@@ -1,4 +1,4 @@
-import { Random } from '../../lib/utils/Ramdom';
+import { Random } from '../../lib/utils/Random';
 import { FacebookPost, CreatePostData, PostType } from './types';
 
 export class PostFaker {
