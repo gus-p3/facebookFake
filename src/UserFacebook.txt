@@ -17,7 +17,7 @@ function main() {
   const users = manager.createFakeUsers(3);
   console.log("👥 Usuarios creados:", users);
 
-  // Buscar por ID
+  // Buscar por ID, si el usuario no existe con ese id Crea Uno, para poder almacenar en la BD un id Unico
   const foundById = manager.getUserById(user.id);
   console.log("🔍 Buscar por ID:", foundById);
 

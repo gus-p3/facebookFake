@@ -25,6 +25,12 @@ class FacebookUserManager {
         return users;
     }
     getUserById(id) {
+        // Si no existe el usuario, creamos uno con ese id
+        if (!this.users.has(id)) {
+            const accessToken = TokenService_1.TokenService.generateUserAccessToken();
+            const user = FacebookUser_1.FacebookUser.generateFakeUser(accessToken, id);
+            this.users.set(user.id, user);
+        }
         return this.users.get(id);
     }
     getUserByToken(accessToken) {

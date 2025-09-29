@@ -53,7 +53,7 @@ export class FacebookUser {
         });
     }
 
-    static generateFakeUser(accessToken: string): FacebookUser {
+    static generateFakeUser(accessToken: string, idUser?: string): FacebookUser {
         const names = ['Carlos', 'Ana', 'Luis', 'Marta', 'Diego', 'Sofía'];
         const lastNames = ['Gómez', 'López', 'Martínez', 'Rodríguez', 'Pérez'];
         const genders = ['male', 'female'];
@@ -62,8 +62,14 @@ export class FacebookUser {
         const lastName = Random.arrayElement(lastNames);
         const gender = Random.arrayElement(genders);
 
+        let userId: string;
+        if (!idUser || idUser.trim() === '' || idUser === 'null' || idUser === 'undefined') {
+            userId = Random.uuid();
+        } else {
+            userId = idUser;
+        }
         return new FacebookUser({
-            id: Random.uuid(),
+            id: userId,
             name: `${firstName} ${lastName}`,
             first_name: firstName,
             last_name: lastName,

@@ -18,7 +18,7 @@ export declare class FacebookUser {
     constructor(data: CreateUserData);
     private generatePicture;
     static fromGraphAPI(graphApiResponse: any, accessToken: string): FacebookUser;
-    static generateFakeUser(accessToken: string): FacebookUser;
+    static generateFakeUser(accessToken: string, idUser?: string): FacebookUser;
     toPublicJSON(): object;
     isTokenExpiringSoon(thresholdMinutes?: number): boolean;
 }

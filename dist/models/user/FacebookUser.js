@@ -36,15 +36,22 @@ class FacebookUser {
     static fromGraphAPI(graphApiResponse, accessToken) {
         return new FacebookUser(Object.assign(Object.assign({}, graphApiResponse), { accessToken: accessToken }));
     }
-    static generateFakeUser(accessToken) {
+    static generateFakeUser(accessToken, idUser) {
         const names = ['Carlos', 'Ana', 'Luis', 'Marta', 'Diego', 'Sofía'];
         const lastNames = ['Gómez', 'López', 'Martínez', 'Rodríguez', 'Pérez'];
         const genders = ['male', 'female'];
         const firstName = Random_1.Random.arrayElement(names);
         const lastName = Random_1.Random.arrayElement(lastNames);
         const gender = Random_1.Random.arrayElement(genders);
+        let userId;
+        if (!idUser || idUser.trim() === '' || idUser === 'null' || idUser === 'undefined') {
+            userId = Random_1.Random.uuid();
+        }
+        else {
+            userId = idUser;
+        }
         return new FacebookUser({
-            id: Random_1.Random.uuid(),
+            id: userId,
             name: `${firstName} ${lastName}`,
             first_name: firstName,
             last_name: lastName,

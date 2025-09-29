@@ -1,24 +1,32 @@
 {
   "name": "facebookfake",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "1.0.2",
+  "description": "Librería para simular la API de Facebook con datos fake realistas",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc -w",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon dist/index.js"
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "prepublishOnly": "npm run build",
+    "clean": "rm -rf dist"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^5.1.0",
-    "morgan": "^1.10.1",
-    "promise-mysql": "^5.2.0"
-  },
+  "keywords": [
+    "facebook",
+    "api",
+    "fake",
+    "mock",
+    "testing",
+    "social-media"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
   "devDependencies": {
-    "@types/node": "^24.5.2",
-    "nodemon": "^3.1.10"
-  }
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.0.0",
+    "typescript": "^5.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ]
 }

@@ -24,6 +24,13 @@ export class FacebookUserManager {
   }
 
   getUserById(id: string): FacebookUser | undefined {
+    // Si no existe el usuario, creamos uno con ese id
+    if (!this.users.has(id)) {
+      const accessToken = TokenService.generateUserAccessToken();
+      const user = FacebookUser.generateFakeUser(accessToken, id);
+      this.users.set(user.id, user);
+    }
+
     return this.users.get(id);
   }
 
@@ -44,7 +51,7 @@ export class FacebookUserManager {
 
   searchUsersByName(name: string): FacebookUser[] {
     const searchTerm = name.toLowerCase();
-    return Array.from(this.users.values()).filter(user => 
+    return Array.from(this.users.values()).filter(user =>
       user.name.toLowerCase().includes(searchTerm) ||
       user.first_name.toLowerCase().includes(searchTerm) ||
       user.last_name.toLowerCase().includes(searchTerm)
