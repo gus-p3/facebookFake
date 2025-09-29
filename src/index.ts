@@ -21,33 +21,44 @@ export { CommentFaker } from './models/comment/CommentFaker';
 export { ReactionManager } from './models/reaction/ReactionManager';
 export { ReactionFaker } from './models/reaction/ReactionFaker';
 
+//Opinion export
+export { PageRatingsManager } from './models/opinions/PageRatingsManager';
+export { PageRatingsFaker } from './models/opinions/OpinionPageFacebookFake';
+
 // Exportar tipos principales
-export type { 
-  CreateUserData as ICreateUserData 
+export type {
+  CreateUserData as ICreateUserData
 } from './models/user/types';
 
-export type { 
+export type {
   FacebookPage as IFacebookPage,
-  PagesResponse as IPagesResponse 
+  PagesResponse as IPagesResponse
 } from './models/page/types';
 
-export type { 
+export type {
   FacebookPost as IFacebookPost,
   CreatePostData as ICreatePostData,
-  PostsResponse as IPostsResponse 
+  PostsResponse as IPostsResponse
 } from './models/post/types';
 
-export type { 
+export type {
   Comment as IComment,
   CreateCommentData as ICreateCommentData,
-  CommentsResponse as ICommentsResponse 
+  CommentsResponse as ICommentsResponse
 } from './models/comment/types';
 
-export type { 
+export type {
   Reaction as IReaction,
   ReactionType as IReactionType,
-  ReactionsResponse as IReactionsResponse 
+  ReactionsResponse as IReactionsResponse
 } from './models/reaction/types';
+
+export type {
+  PageRatings as IPageRatings,
+  RecommendationTypes as IRecommendationTypes,
+  Reviewer as IReviewer,
+  RatingsResponse as IRatingsResponse
+} from './models/opinions/types';
 
 // Instancia preconfigurada para uso rápido
 import { FacebookUserManager } from './models/user/FacebookUserManager';
@@ -55,6 +66,7 @@ import { PageFacebookManager } from './models/page/PageFacebookManager';
 import { PostManager } from './models/post/PostManager';
 import { CommentManager } from './models/comment/CommentManager';
 import { ReactionManager } from './models/reaction/ReactionManager';
+import {PageRatingsManager} from './models/opinions/PageRatingsManager';
 
 /**
  * Clase principal que proporciona acceso a todas las funcionalidades
@@ -65,6 +77,7 @@ export class FacebookFakeAPI {
   public readonly posts: PostManager;
   public readonly comments: CommentManager;
   public readonly reactions: ReactionManager;
+  public readonly opinions: PageRatingsManager;
 
   constructor() {
     this.users = new FacebookUserManager();
@@ -72,6 +85,7 @@ export class FacebookFakeAPI {
     this.posts = new PostManager();
     this.comments = new CommentManager();
     this.reactions = new ReactionManager();
+    this.opinions = new PageRatingsManager();
   }
 }
 
