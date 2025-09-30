@@ -1,7 +1,7 @@
 "use strict";
 // Exportación principal de la librería
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.FacebookFakeAPI = exports.ReactionFaker = exports.ReactionManager = exports.CommentFaker = exports.CommentManager = exports.PostFaker = exports.PostManager = exports.PageFacebookFaker = exports.PageFacebookManager = exports.FacebookUser = exports.TokenService = exports.FacebookUserManager = void 0;
+exports.FacebookFakeAPI = exports.PageRatingsFaker = exports.PageRatingsManager = exports.ReactionFaker = exports.ReactionManager = exports.CommentFaker = exports.CommentManager = exports.PostFaker = exports.PostManager = exports.PageFacebookFaker = exports.PageFacebookManager = exports.FacebookUser = exports.TokenService = exports.FacebookUserManager = void 0;
 // User exports
 var FacebookUserManager_1 = require("./models/user/FacebookUserManager");
 Object.defineProperty(exports, "FacebookUserManager", { enumerable: true, get: function () { return FacebookUserManager_1.FacebookUserManager; } });
@@ -29,12 +29,18 @@ var ReactionManager_1 = require("./models/reaction/ReactionManager");
 Object.defineProperty(exports, "ReactionManager", { enumerable: true, get: function () { return ReactionManager_1.ReactionManager; } });
 var ReactionFaker_1 = require("./models/reaction/ReactionFaker");
 Object.defineProperty(exports, "ReactionFaker", { enumerable: true, get: function () { return ReactionFaker_1.ReactionFaker; } });
+//Opinion export
+var PageRatingsManager_1 = require("./models/opinions/PageRatingsManager");
+Object.defineProperty(exports, "PageRatingsManager", { enumerable: true, get: function () { return PageRatingsManager_1.PageRatingsManager; } });
+var OpinionPageFacebookFake_1 = require("./models/opinions/OpinionPageFacebookFake");
+Object.defineProperty(exports, "PageRatingsFaker", { enumerable: true, get: function () { return OpinionPageFacebookFake_1.PageRatingsFaker; } });
 // Instancia preconfigurada para uso rápido
 const FacebookUserManager_2 = require("./models/user/FacebookUserManager");
 const PageFacebookManager_2 = require("./models/page/PageFacebookManager");
 const PostManager_2 = require("./models/post/PostManager");
 const CommentManager_2 = require("./models/comment/CommentManager");
 const ReactionManager_2 = require("./models/reaction/ReactionManager");
+const PageRatingsManager_2 = require("./models/opinions/PageRatingsManager");
 /**
  * Clase principal que proporciona acceso a todas las funcionalidades
  */
@@ -45,6 +51,7 @@ class FacebookFakeAPI {
         this.posts = new PostManager_2.PostManager();
         this.comments = new CommentManager_2.CommentManager();
         this.reactions = new ReactionManager_2.ReactionManager();
+        this.opinions = new PageRatingsManager_2.PageRatingsManager();
     }
 }
 exports.FacebookFakeAPI = FacebookFakeAPI;

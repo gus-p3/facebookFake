@@ -8,7 +8,7 @@ export declare class PageFacebookManager {
     /**
      * Obtener una página específica por ID
      */
-    getPageById(pageId: string): FacebookPage | undefined;
+    getPageById(userId: string, pageId: string): FacebookPage | undefined;
     /**
      * Validar token de página
      */
@@ -16,7 +16,7 @@ export declare class PageFacebookManager {
     /**
      * Obtener página por token
      */
-    getPageByToken(pageToken: string): FacebookPage | undefined;
+    getPageByToken(userId: string, pageToken: string): FacebookPage | undefined;
     /**
      * Buscar páginas por nombre
      */

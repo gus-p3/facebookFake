@@ -7,13 +7,17 @@ class PageFacebookFaker {
     /**
      * Genera una página fake similar a la respuesta real de Facebook
      */
-    static generateFakePage(userId) {
+    static generateFakePage(userId, idPage, access_token) {
         const category = Random_1.Random.arrayElement(this.categories);
         const tasks = this.generateRandomTasks();
+        // Generar ID automáticamente si no se proporciona
+        const pageId = idPage || `page_${Random_1.Random.uuid()}`;
+        // Generar access_token automáticamente si no se proporciona
+        const pageAccessToken = access_token || this.generatePageAccessToken();
         return {
-            id: `page_${Random_1.Random.uuid()}`,
+            id: pageId,
             name: Random_1.Random.arrayElement(this.pageNames),
-            access_token: this.generatePageAccessToken(),
+            access_token: pageAccessToken,
             category: category.name,
             category_list: [category],
             tasks: tasks,
@@ -30,8 +34,8 @@ class PageFacebookFaker {
     /**
      * Genera múltiples páginas fake
      */
-    static generateFakePages(count, userId) {
-        return Array.from({ length: count }, () => this.generateFakePage(userId));
+    static generateFakePages(count, userId, idPage, access_token) {
+        return Array.from({ length: count }, () => this.generateFakePage(userId, idPage, access_token));
     }
     /**
      * Simula la respuesta completa de la API de Facebook

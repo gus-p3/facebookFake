@@ -17,7 +17,7 @@ export class PageFacebookManager {
     }
 
     const pages = this.userPages.get(userId) || [];
-    
+
     return {
       data: pages.slice(0, limit),
       paging: this.generatePaging(pages.length, limit)
@@ -27,12 +27,26 @@ export class PageFacebookManager {
   /**
    * Obtener una página específica por ID
    */
-  getPageById(pageId: string): FacebookPage | undefined {
-    for (const pages of this.userPages.values()) {
-      const page = pages.find(p => p.id === pageId);
-      if (page) return page;
+  getPageById(userId: string, pageId: string): FacebookPage | undefined {
+    // Primero buscar en las páginas existentes del usuario
+    if (this.userPages.has(userId)) {
+      const userPages = this.userPages.get(userId)!;
+      const existingPage = userPages.find(p => p.id === pageId);
+      if (existingPage) return existingPage;
     }
-    return undefined;
+
+    // Si no encuentra la página, crear una nueva con el ID proporcionado
+    const newPage = PageFacebookFaker.generateFakePage(userId, pageId);
+
+    // Asegurarse de que el usuario tenga un array de páginas
+    if (!this.userPages.has(userId)) {
+      this.userPages.set(userId, []);
+    }
+
+    // Agregar la nueva página al usuario
+    this.userPages.get(userId)!.push(newPage);
+
+    return newPage;
   }
 
   /**
@@ -50,12 +64,26 @@ export class PageFacebookManager {
   /**
    * Obtener página por token
    */
-  getPageByToken(pageToken: string): FacebookPage | undefined {
-    for (const pages of this.userPages.values()) {
-      const page = pages.find(p => p.access_token === pageToken);
-      if (page) return page;
+  getPageByToken(userId: string, pageToken: string): FacebookPage | undefined {
+    // Primero buscar en las páginas existentes del usuario
+    if (this.userPages.has(userId)) {
+      const userPages = this.userPages.get(userId)!;
+      const existingPage = userPages.find(p => p.access_token === pageToken);
+      if (existingPage) return existingPage;
     }
-    return undefined;
+
+    // Si no encuentra la página, crear una nueva con el token proporcionado
+    const newPage = PageFacebookFaker.generateFakePage(userId, undefined, pageToken);
+
+    // Asegurarse de que el usuario tenga un array de páginas
+    if (!this.userPages.has(userId)) {
+      this.userPages.set(userId, []);
+    }
+
+    // Agregar la nueva página al usuario
+    this.userPages.get(userId)!.push(newPage);
+
+    return newPage;
   }
 
   /**
@@ -74,7 +102,7 @@ export class PageFacebookManager {
       }
     }
 
-    return allPages.filter(page => 
+    return allPages.filter(page =>
       page.name.toLowerCase().includes(searchTerm) ||
       page.category.toLowerCase().includes(searchTerm) ||
       page.about?.toLowerCase().includes(searchTerm)
@@ -86,14 +114,14 @@ export class PageFacebookManager {
    */
   createPage(userId: string, pageData: Partial<FacebookPage>): FacebookPage {
     const newPage = PageFacebookFaker.generateFakePage(userId);
-    
+
     // Sobrescribir con datos proporcionados
     Object.assign(newPage, pageData);
-    
+
     if (!this.userPages.has(userId)) {
       this.userPages.set(userId, []);
     }
-    
+
     this.userPages.get(userId)!.push(newPage);
     return newPage;
   }
@@ -107,10 +135,10 @@ export class PageFacebookManager {
 
     const initialLength = userPages.length;
     this.userPages.set(
-      userId, 
+      userId,
       userPages.filter(page => page.id !== pageId)
     );
-    
+
     return userPages.length < initialLength;
   }
 
@@ -133,4 +161,7 @@ export class PageFacebookManager {
       previous: `https://graph.facebook.com/v15.0/me/accounts?before=${Random.uuid()}`
     };
   }
+
+
+
 }

@@ -25,13 +25,23 @@ class PageFacebookManager {
     /**
      * Obtener una página específica por ID
      */
-    getPageById(pageId) {
-        for (const pages of this.userPages.values()) {
-            const page = pages.find(p => p.id === pageId);
-            if (page)
-                return page;
+    getPageById(userId, pageId) {
+        // Primero buscar en las páginas existentes del usuario
+        if (this.userPages.has(userId)) {
+            const userPages = this.userPages.get(userId);
+            const existingPage = userPages.find(p => p.id === pageId);
+            if (existingPage)
+                return existingPage;
         }
-        return undefined;
+        // Si no encuentra la página, crear una nueva con el ID proporcionado
+        const newPage = PageFacebookFaker_1.PageFacebookFaker.generateFakePage(userId, pageId);
+        // Asegurarse de que el usuario tenga un array de páginas
+        if (!this.userPages.has(userId)) {
+            this.userPages.set(userId, []);
+        }
+        // Agregar la nueva página al usuario
+        this.userPages.get(userId).push(newPage);
+        return newPage;
     }
     /**
      * Validar token de página
@@ -47,13 +57,23 @@ class PageFacebookManager {
     /**
      * Obtener página por token
      */
-    getPageByToken(pageToken) {
-        for (const pages of this.userPages.values()) {
-            const page = pages.find(p => p.access_token === pageToken);
-            if (page)
-                return page;
+    getPageByToken(userId, pageToken) {
+        // Primero buscar en las páginas existentes del usuario
+        if (this.userPages.has(userId)) {
+            const userPages = this.userPages.get(userId);
+            const existingPage = userPages.find(p => p.access_token === pageToken);
+            if (existingPage)
+                return existingPage;
         }
-        return undefined;
+        // Si no encuentra la página, crear una nueva con el token proporcionado
+        const newPage = PageFacebookFaker_1.PageFacebookFaker.generateFakePage(userId, undefined, pageToken);
+        // Asegurarse de que el usuario tenga un array de páginas
+        if (!this.userPages.has(userId)) {
+            this.userPages.set(userId, []);
+        }
+        // Agregar la nueva página al usuario
+        this.userPages.get(userId).push(newPage);
+        return newPage;
     }
     /**
      * Buscar páginas por nombre

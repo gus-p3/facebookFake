@@ -9,14 +9,14 @@ export interface FacebookPage {
     category: string;
     category_list: PageCategory[];
     tasks: PageTask[];
-    created_time?: Date;
-    link?: string;
-    picture?: PagePicture;
-    about?: string;
-    description?: string;
-    fan_count?: number;
-    is_verified?: boolean;
-    verification_status?: string;
+    created_time?: Date | undefined;
+    link?: string | undefined;
+    picture?: PagePicture | undefined;
+    about?: string | undefined;
+    description?: string | undefined;
+    fan_count?: number | undefined;
+    is_verified?: boolean | undefined;
+    verification_status?: string | undefined;
 }
 export interface PagePicture {
     data: {

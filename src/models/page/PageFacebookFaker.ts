@@ -43,14 +43,20 @@ export class PageFacebookFaker {
   /**
    * Genera una página fake similar a la respuesta real de Facebook
    */
-  static generateFakePage(userId?: string): FacebookPage {
+static generateFakePage(userId?: string, idPage?: string, access_token?: string): FacebookPage {
     const category = Random.arrayElement(this.categories);
     const tasks = this.generateRandomTasks();
 
+    // Generar ID automáticamente si no se proporciona
+    const pageId = idPage || `page_${Random.uuid()}`;
+    
+    // Generar access_token automáticamente si no se proporciona
+    const pageAccessToken = access_token || this.generatePageAccessToken();
+
     return {
-      id: `page_${Random.uuid()}`,
+      id: pageId,
       name: Random.arrayElement(this.pageNames),
-      access_token: this.generatePageAccessToken(),
+      access_token: pageAccessToken,
       category: category.name,
       category_list: [category],
       tasks: tasks,
@@ -68,8 +74,8 @@ export class PageFacebookFaker {
   /**
    * Genera múltiples páginas fake
    */
-  static generateFakePages(count: number, userId?: string): FacebookPage[] {
-    return Array.from({ length: count }, () => this.generateFakePage(userId));
+  static generateFakePages(count: number, userId?: string, idPage?: string, access_token?: string ): FacebookPage[] {
+    return Array.from({ length: count }, () => this.generateFakePage(userId, idPage, access_token));
   }
 
   /**

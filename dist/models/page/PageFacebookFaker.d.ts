@@ -6,11 +6,11 @@ export declare class PageFacebookFaker {
     /**
      * Genera una página fake similar a la respuesta real de Facebook
      */
-    static generateFakePage(userId?: string): FacebookPage;
+    static generateFakePage(userId?: string, idPage?: string, access_token?: string): FacebookPage;
     /**
      * Genera múltiples páginas fake
      */
-    static generateFakePages(count: number, userId?: string): FacebookPage[];
+    static generateFakePages(count: number, userId?: string, idPage?: string, access_token?: string): FacebookPage[];
     /**
      * Simula la respuesta completa de la API de Facebook
      */
