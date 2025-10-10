@@ -1,29 +1,29 @@
 // Exportación principal de la librería
 
 // User exports
-export { FacebookUserManager } from './models/user/FacebookUserManager';
-export { TokenService } from './models/user/TokenService';
-export { FacebookUser } from './models/user/FacebookUser';
+export { FacebookUserManager } from './manager/user/FacebookUserManager';
+export { TokenService } from './lib/generators/TokenService';
+export { FacebookUser } from './constructor/user/FacebookUser';
 
 // Page exports
-export { PageFacebookManager } from './models/page/PageFacebookManager';
-export { PageFacebookFaker } from './models/page/PageFacebookFaker';
+export { PageFacebookManager } from './manager/page/PageFacebookManager';
+export { PageFacebookFaker } from './constructor/page/PageFacebookFaker';
 
 // Post exports
-export { PostManager } from './models/post/PostManager';
-export { PostFaker } from './models/post/PostFaker';
+export { PostManager } from './manager/post/PostManager';
+export { PostFaker } from './constructor/post/PostFaker';
 
 // Comment exports
-export { CommentManager } from './models/comment/CommentManager';
-export { CommentFaker } from './models/comment/CommentFaker';
+export { CommentManager } from './manager/comment/CommentManager';
+export { CommentFaker } from './constructor/comment/CommentFaker';
 
 // Reaction exports
-export { ReactionManager } from './models/reaction/ReactionManager';
-export { ReactionFaker } from './models/reaction/ReactionFaker';
+export { ReactionManager } from './manager/reaction/ReactionManager';
+export { ReactionFaker } from './constructor/reaction/ReactionFaker';
 
 //Opinion export
-export { PageRatingsManager } from './models/opinions/PageRatingsManager';
-export { PageRatingsFaker } from './models/opinions/OpinionPageFacebookFake';
+export { PageRatingsManager } from './manager/opinions/PageRatingsManager';
+export { PageRatingsFaker } from './constructor/opinions/OpinionPageFacebookFake';
 
 // Exportar tipos principales
 export type {
@@ -61,12 +61,12 @@ export type {
 } from './models/opinions/types';
 
 // Instancia preconfigurada para uso rápido
-import { FacebookUserManager } from './models/user/FacebookUserManager';
-import { PageFacebookManager } from './models/page/PageFacebookManager';
-import { PostManager } from './models/post/PostManager';
-import { CommentManager } from './models/comment/CommentManager';
-import { ReactionManager } from './models/reaction/ReactionManager';
-import {PageRatingsManager} from './models/opinions/PageRatingsManager';
+import { FacebookUserManager } from './manager/user/FacebookUserManager';
+import { PageFacebookManager } from './manager/page/PageFacebookManager';
+import { PostManager } from './manager/post/PostManager';
+import { CommentManager } from './manager/comment/CommentManager';
+import { ReactionManager } from './manager/reaction/ReactionManager';
+import {PageRatingsManager} from './manager/opinions/PageRatingsManager';
 
 /**
  * Clase principal que proporciona acceso a todas las funcionalidades
@@ -90,3 +90,4 @@ export class FacebookFakeAPI {
 }
 
 export default FacebookFakeAPI;
+

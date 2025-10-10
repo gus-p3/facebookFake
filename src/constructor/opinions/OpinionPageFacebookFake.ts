@@ -1,5 +1,5 @@
 import { Random } from '../../lib/utils/Random';
-import { PageRatings, RecommendationTypes, Reviewer } from './types';
+import { PageRatings, RecommendationTypes, Reviewer } from './../../models/opinions/types';
 
 export class PageRatingsFaker {
   private static reviewTexts = [

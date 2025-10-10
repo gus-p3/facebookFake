@@ -1,5 +1,5 @@
-import { Reaction, ReactionType, ReactionsResponse, CreateReactionData } from './types';
-import { ReactionFaker } from './ReactionFaker';
+import { Reaction, ReactionType, ReactionsResponse, CreateReactionData } from './../../models/reaction/types';
+import { ReactionFaker } from './../../constructor/reaction/ReactionFaker';
 import { Random } from '../../lib/utils/Random';
 
 export class ReactionManager {

@@ -1,5 +1,5 @@
-import { PageRatings, RatingsResponse } from './types';
-import { PageRatingsFaker } from './OpinionPageFacebookFake';
+import { PageRatings, RatingsResponse } from './../../models/opinions/types';
+import { PageRatingsFaker } from './../../constructor/opinions/OpinionPageFacebookFake';
 import { Random } from '../../lib/utils/Random';
 
 export class PageRatingsManager {

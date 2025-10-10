@@ -1,5 +1,5 @@
 import { Random } from '../../lib/utils/Random';
-import { Reaction, ReactionType } from './types';
+import { Reaction, ReactionType } from './../../models/reaction/types';
 
 export class ReactionFaker {
   private static reactionTypes: ReactionType[] = ['LIKE', 'LOVE', 'WOW', 'HAHA', 'SAD', 'ANGRY', 'CARE'];

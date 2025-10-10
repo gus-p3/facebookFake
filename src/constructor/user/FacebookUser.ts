@@ -1,7 +1,7 @@
 // src/models/User/FacebookUser.ts
 import { Random } from '../../lib/utils/Random';
 import { ImageGenerator } from '../../lib/generators/ImageGenerator';
-import { FacebookPicture, CreateUserData } from './types';
+import { FacebookPicture, CreateUserData } from './../../models/user/types';
 
 /**
  * Representa un usuario autenticado con Facebook Login.

@@ -32,7 +32,7 @@ function main() {
     console.log(`   Token: ${paginaEncontrada.access_token.substring(0, 20)}...`);
   }
   console.log('');
-
+a}
   // 4. Validar si un token de página es correcto
   console.log('🔐 VALIDANDO TOKEN DE PÁGINA:');
   const tokenValido = pageManager.validatePageToken(primeraPagina.access_token);

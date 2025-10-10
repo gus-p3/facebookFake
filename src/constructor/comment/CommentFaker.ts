@@ -1,5 +1,5 @@
 import { Random } from '../../lib/utils/Random';
-import { Comment } from './types';
+import { Comment } from './../../models/comment/types';
 
 export class CommentFaker {
   private static commentMessages = [

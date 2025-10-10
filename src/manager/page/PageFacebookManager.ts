@@ -1,6 +1,6 @@
 // src/models/Page/PageManager.ts
-import { FacebookPage, PagesResponse } from './types';
-import { PageFacebookFaker } from './PageFacebookFaker';
+import { FacebookPage, PagesResponse } from './../../models/page/types';
+import { PageFacebookFaker } from './../../constructor/page/PageFacebookFaker';
 import { Random } from '../../lib/utils/Random';
 
 export class PageFacebookManager {

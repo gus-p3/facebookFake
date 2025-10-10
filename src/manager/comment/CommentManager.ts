@@ -1,5 +1,5 @@
-import { Comment, CreateCommentData, CommentsResponse } from './types';
-import { CommentFaker } from './CommentFaker';
+import { Comment, CreateCommentData, CommentsResponse } from './../../models/comment/types';
+import { CommentFaker } from './../../constructor/comment/CommentFaker';
 import { Random } from '../../lib/utils/Random';
 
 export class CommentManager {

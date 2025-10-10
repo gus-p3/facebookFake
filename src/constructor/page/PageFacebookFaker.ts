@@ -1,6 +1,6 @@
 // src/models/Page/PageFaker.ts
 import { Random } from '../../lib/utils/Random';
-import { FacebookPage, PageTask } from './types';
+import { FacebookPage, PageTask } from './../../models/page/types';
 
 export class PageFacebookFaker {
   private static pageNames = [

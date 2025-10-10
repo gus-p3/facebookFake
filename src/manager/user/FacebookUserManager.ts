@@ -1,6 +1,6 @@
 // src/models/User/FacebookUserManager.ts
-import { FacebookUser } from './FacebookUser';
-import { TokenService } from './TokenService';
+import { FacebookUser } from './../../constructor/user/FacebookUser';
+import { TokenService } from './../../lib/generators/TokenService';
 
 /**
  * Manager para manejar usuarios Facebook en memoria

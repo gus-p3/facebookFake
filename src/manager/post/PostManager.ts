@@ -1,5 +1,5 @@
-import { FacebookPost, CreatePostData, PostsResponse, PostResponse } from './types';
-import { PostFaker } from './PostFaker';
+import { FacebookPost, CreatePostData, PostsResponse, PostResponse } from './../../models/post/types';
+import { PostFaker } from './../../constructor/post/PostFaker';
 import { Random } from '../../lib/utils/Random';
 
 export class PostManager {

@@ -1,5 +1,5 @@
 import { Random } from '../../lib/utils/Random';
-import { FacebookPost, CreatePostData, PostType } from './types';
+import { FacebookPost, CreatePostData, PostType } from './../../models/post/types';
 
 export class PostFaker {
   private static commercialMessages = [
